@@ -3,6 +3,7 @@
 Placeholder site for Glimt, served with GitHub Pages.
 
 - `index.html`: the whole page (Swedish by default, English via the toggle).
+  Two columns: the statement, instruments, "Varför Glimt / Why Glimt" and Fig. 02 on the left; Fig. 01 and "Atomen / The atom" on the right. "Atomen / The atom" is, a dated list from the Greek atomists to the first STM (1981), the Nobel Prize (1986) and Glimt (2026); "Varför Glimt / Why Glimt" is the founder's note on cost.
 - `glimt-wordmark.svg`: the logo. Familjen Grotesk 600 outlines (Familjen, Stockholm, SIL Open Font License), tracked -14 units, the dot of the i replaced by a square the width of the stem, in the accent. The same drawing is inlined in the page; the font itself is not loaded.
 - `favicon.svg`: the square dot in the accent colour.
 - `fonts/`: Instrument Sans 400/500 for the voice and IBM Plex Mono 400/500 for labels and data, both self-hosted under the SIL Open Font License (`fonts/OFL.txt`, `fonts/OFL-ibm-plex-mono.txt`). No requests to Google or any other third party, no cookies.
