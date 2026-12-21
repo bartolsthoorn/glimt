@@ -197,13 +197,14 @@ body::after {
 }
 .col { display: grid; gap: calc(var(--u) * 4); align-content: start; }
 @media (max-width: 56rem) {
-  /* One column: statement, instruments, why, principle, history, board */
+  /* One column: statement, instruments, why, principle, history, board, founder card */
   .cols { grid-template-columns: minmax(0, 1fr); }
   .col { display: contents; }
   .col > .why { order: 1; }
   .col > .fig:not(.board) { order: 2; }
   .col > .atom { order: 3; }
   .col > .board { order: 4; }
+  .col > .card { order: 5; }
 }
 
 .intro {
@@ -307,6 +308,21 @@ body::after {
 .note p { margin: 0 0 var(--u); }
 .note p:last-child { margin-bottom: 0; }
 
+/* Founder card: a face and an invitation to write */
+.card {
+  border: 1px solid var(--rule);
+  padding: calc(var(--u) * 1.25);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--u) * 1.25);
+  align-items: start;
+}
+.card img { display: block; width: 4.5rem; height: 4.5rem; border-radius: 50%; filter: grayscale(1); }
+.card p { margin: 0; }
+.card .who { font-weight: 500; }
+.card .role { color: var(--muted); margin-bottom: calc(var(--u) * 0.75); }
+.card .ask { max-width: 26rem; margin-bottom: calc(var(--u) * 0.75); }
+
 /* Footer: label / value strip */
 .foot {
   margin-top: auto;
@@ -395,10 +411,10 @@ a:hover { color: var(--muted); }
           <figcaption class="label m">
             <span>Fig. 02</span>
           </figcaption>
-          <img src="tia-board.webp" width="1600" height="1466" loading="lazy" decoding="async"
-               alt="Transimpedansförstärkaren: ett svart kretskort, 25 × 40 mm, med två SMA-kontakter och en guldfärgad skyddad ö kring ingången."
-               data-alt-sv="Transimpedansförstärkaren: ett svart kretskort, 25 × 40 mm, med två SMA-kontakter och en guldfärgad skyddad ö kring ingången."
-               data-alt-en="The transimpedance amplifier: a black circuit board, 25 × 40 mm, with two SMA jacks and a gold guarded island around the input.">
+          <img src="tia-board-hand.png" width="760" height="760" loading="lazy" decoding="async"
+               alt="Transimpedansförstärkaren hållen i en hand: ett grönt kretskort, 25 × 40 mm, med två SMA-kontakter och en guldfärgad skyddad ö kring ingången. Kortet är i färg, handen i svartvitt."
+               data-alt-sv="Transimpedansförstärkaren hållen i en hand: ett grönt kretskort, 25 × 40 mm, med två SMA-kontakter och en guldfärgad skyddad ö kring ingången. Kortet är i färg, handen i svartvitt."
+               data-alt-en="The transimpedance amplifier held in a hand: a green circuit board, 25 × 40 mm, with two SMA jacks and a gold guarded island around the input. The board is in colour, the hand in black and white.">
           <ol class="legend specs">
             <li><span class="m"><span data-lang="sv" lang="sv">Funktion</span><span data-lang="en" lang="en" hidden>Function</span></span><span><span data-lang="sv" lang="sv">Förstärker tunnelströmmen</span><span data-lang="en" lang="en" hidden>Amplifies the tunnelling current</span></span></li>
             <li><span class="m"><span data-lang="sv" lang="sv">Storlek</span><span data-lang="en" lang="en" hidden>Size</span></span><span>25 × 40 mm</span></li>
@@ -473,6 +489,17 @@ a:hover { color: var(--muted); }
               </li>
           </ol>
         </section>
+
+        <aside class="card" aria-labelledby="who">
+          <img src="bart.jpg" width="250" height="250" loading="lazy" decoding="async" alt="">
+          <div>
+            <p class="who" id="who">Bart Olsthoorn</p>
+            <p class="role m"><span data-lang="sv" lang="sv">Grundare</span><span data-lang="en" lang="en" hidden>Founder</span></p>
+            <p class="ask" data-lang="sv" lang="sv">Hör gärna av dig om du är nyfiken på Glimt, vill följa bygget eller har en idé.</p>
+            <p class="ask" data-lang="en" lang="en" hidden>Do get in touch if you're curious about Glimt, want to follow the build, or have an idea.</p>
+            <p><a href="mailto:bartolsthoorn@gmail.com">bartolsthoorn@gmail.com</a></p>
+          </div>
+        </aside>
       </div>
     </div>
 
@@ -484,10 +511,6 @@ a:hover { color: var(--muted); }
         <p class="label m"><span data-lang="sv" lang="sv">Kontakt</span><span data-lang="en" lang="en" hidden>Contact</span></p>
         <p><a href="mailto:bartolsthoorn@gmail.com">bartolsthoorn@gmail.com</a></p>
         <p><a href="https://www.linkedin.com/company/glimt-instrument/" rel="me">LinkedIn</a></p>
-      </div>
-      <div>
-        <p class="label m"><span data-lang="sv" lang="sv">Grundare</span><span data-lang="en" lang="en" hidden>Founder</span></p>
-        <p>Bart Olsthoorn</p>
       </div>
     </div>
     <p class="copy">© 2026 Glimt Instrument</p>
